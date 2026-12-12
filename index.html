@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Кузовная мастерская. Запись на осмотр и оценку ремонта.">
+<title>Контур — кузовная мастерская</title>
+<link rel="preload" href="./toyota-after.webp" as="image"><link rel="stylesheet" href="./site.css"><script defer src="./preview.js"></script><script defer src="./site.js"></script>
+</head>
+<body class="experience public-preview">
+<a class="skip" href="#booking">Перейти к записи</a>
+<main>
+<section class="custom-offer frame" id="custom-offer" aria-labelledby="custom-title" hidden>
+  <div><p class="eyebrow">Предложение студии</p><h2 id="custom-title">Сайт под вашу задачу</h2><p class="offer-promise">Разработаем дизайн, разделы и функции под ваш бизнес. Обсудим пожелания и внесём согласованные правки.</p></div>
+  <div class="custom-next"><a class="offer-order" href="#order-site" id="price-link">Цены и условия <span aria-hidden="true">↓</span></a><a href="#workshop">К демо-сайту <span aria-hidden="true">↓</span></a></div>
+</section>
+<div id="workshop"></div>
+<header class="cockpit" id="demo-navigation">
+  <a class="brand" href="./"><span class="mark"></span><img id="logo" hidden alt=""><span id="brand">КОНТУР</span></a>
+  <nav aria-label="Разделы мастерской">
+    <a class="button secondary" href="#services">Услуги</a>
+    <a class="button secondary" href="#process">Как работаем</a>
+    <a class="button secondary" href="#visit" id="visit-link" hidden>Как добраться</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="photo-pair" id="photo-pair">
+    <img id="hero" src="./toyota-after.webp" alt="Toyota Camry до и после кузовного ремонта, вид сбоку" fetchpriority="high">
+    <img id="photo-before" alt="" aria-hidden="true">
+    <div class="hero-shade" aria-hidden="true"></div>
+  </div>
+  <div class="hero-copy frame">
+    <div><p class="demo-start" id="demo-start" hidden>Демо-сайт мастерской</p><h1>Кузовная мастерская</h1></div>
+    <p id="intro">Осмотрим повреждения и согласуем смету. От небольшой вмятины до восстановления кузова после ДТП.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="#booking">Записаться на осмотр</a>
+    <a class="button secondary" id="hero-phone" role="link" aria-disabled="true">Позвонить</a>
+    <small id="phone-unavailable" class="demo"><span>В демо звонок недоступен</span></small>
+  </div>
+  <div class="hero-footer frame"><p class="demo" id="demo">Публичное демо · пример записи</p><small id="image-note">Иллюстрация для демо</small></div>
+  <a class="services-cue" href="#services" aria-label="Услуги мастерской, перейти к разделу"><span>Услуги мастерской</span><span class="cue-arrow" aria-hidden="true">↓</span></a>
+</section>
+<section class="section service-section frame" id="services">
+<div class="section-head"><h2>Услуги мастерской</h2></div>
+<div class="service-list" id="service-list"></div>
+</section>
+<section class="section" id="gallery" hidden><div class="frame"><div class="section-head"><p class="eyebrow">Галерея</p><h2>Работы мастерской</h2></div><div class="cards" id="photos"></div></div></section>
+<section class="process section" id="process">
+<div class="process-media" aria-hidden="true"></div>
+<div class="process-content frame"><p class="eyebrow">Порядок работы</p><h2>От осмотра<br>до ремонта</h2>
+<ol><li><b>Осмотр</b><span>Проверяем повреждения и уточняем, что случилось с автомобилем.</span></li><li><b>Смета</b><span>Согласуем объём работ, стоимость и сроки.</span></li><li><b>Ремонт</b><span>Начинаем после вашего подтверждения.</span></li></ol></div>
+</section>
+<section class="section booking frame" id="booking"><div class="booking-intro"><p class="eyebrow">Онлайн-запись</p><h2>Запишитесь<br>на осмотр</h2><p>Выберите услугу, день и время и посмотрите, как выглядит запись. Это интерактивный пример.</p><p id="address"></p><a id="phone-link" hidden></a></div>
+<form id="booking-form"><label>Услуга<select name="service" required></select></label><div class="fields"><label>Дата<select name="day" required></select></label><label>Время<select name="slot" required></select></label></div><div class="fields"><label>Имя<input name="name" value="Алексей (пример)" readonly></label><label>Телефон<input name="phone" value="+7 000 000-00-00" type="tel" readonly></label></div><label>Автомобиль и повреждение <span>(по желанию)</span><input name="car" value="Kia Rio, вмятина двери" readonly></label><button class="button" type="submit" disabled>Посмотреть подтверждение <span>↗</span></button><p class="status" id="result" role="status" aria-live="polite"></p></form></section>
+<section class="section visit frame" id="visit" aria-labelledby="visit-title" hidden>
+  <div class="visit-info">
+    <p class="eyebrow">Визит в мастерскую</p>
+    <h2 id="visit-title">Как добраться</h2>
+    <p id="visit-address" class="visit-address"></p>
+    <p id="visit-example" class="visit-example" hidden>На карте показана примерная точка. Это иллюстрация для демо.</p>
+    <dl class="visit-hours">
+      <div><dt>Часы приёма</dt><dd id="visit-hours"></dd></div>
+      <div><dt>Ближайшее свободное время</dt><dd id="visit-next"></dd></div>
+    </dl>
+    <p class="visit-note">Приезжайте к времени, указанному в подтверждении записи.</p>
+    <div class="visit-actions"><a class="button" id="visit-route" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a><a href="#booking">Выбрать время</a></div>
+  </div>
+  <div class="visit-map">
+    <iframe id="visit-map" title="Расположение на Яндекс Картах" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <a id="visit-map-link" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a>
+  </div>
+</section>
+<section class="section showcase frame" id="for-studio" aria-labelledby="showcase-title" hidden>
+  <div class="showcase-heading">
+    <div><p class="eyebrow">Демо для мастерской</p><h2 id="showcase-title">Одна запись.<br>Вся команда в курсе.</h2></div>
+    <p>Клиент сам выбирает свободное время на сайте. Запись появляется в общем расписании, а владелец и подключённые сотрудники получают сообщение в VK.</p>
+  </div>
+  <div class="showcase-grid">
+    <article class="flow-card">
+      <header class="flow-header"><p>Клиент · сайт мастерской</p><h3>Запись на осмотр</h3></header>
+      <dl class="sample-form">
+        <div><dt>Услуга</dt><dd data-demo-service>Кузовной ремонт</dd></div>
+        <div><dt>Дата и время</dt><dd data-demo-when>Ближайшее свободное время</dd></div>
+        <div><dt>Имя и телефон</dt><dd>Алексей · +7 000 000-00-00</dd></div>
+      </dl>
+      <p class="sample-confirm"><span aria-hidden="true">✓</span> Запись №101 подтверждена</p>
+      <p class="flow-caption">Клиент сразу видит подтверждение и знает, когда приезжать.</p>
+    </article>
+    <article class="flow-card">
+      <header class="flow-header"><p>Владелец · личные сообщения VK</p><h3>Новая запись в личке</h3></header>
+      <div class="vk-preview">
+        <div class="vk-sender"><span aria-hidden="true">VK</span><strong data-demo-sender>Контур</strong><small>Сообщество</small></div>
+        <p data-demo-message></p>
+      </div>
+      <p class="flow-caption">В кабинете владелец управляет графиком, переносит и отменяет записи.</p>
+    </article>
+    <article class="flow-card">
+      <header class="flow-header"><p>Сотрудник · личные сообщения VK</p><h3>Та же запись у мастера</h3></header>
+      <div class="vk-preview">
+        <div class="vk-sender"><span aria-hidden="true">VK</span><strong data-demo-sender>Контур</strong><small>Сообщество</small></div>
+        <p data-demo-message></p>
+      </div>
+      <p class="flow-caption">Подключённый сотрудник получает уведомление в свой VK. В этом же чате можно написать «Расписание» или «Завтра».</p>
+    </article>
+  </div>
+  <div class="showcase-summary">
+    <div><p class="eyebrow">Расписание в личных сообщениях ВКонтакте</p><h3>Видно, кто и когда приедет</h3><p>Напишите сообществу «Расписание» — бот покажет свободные часы, имена записавшихся и услуги. Там же можно спросить про завтра. Владелец управляет записями в кабинете.</p></div>
+    <div class="schedule-wrap"><table class="schedule-table sample-schedule">
+      <caption>Что покажет бот · <span data-demo-when>Пример дня</span></caption>
+      <thead><tr><th scope="col">Время</th><th scope="col">Клиент и услуга</th><th scope="col">Статус</th></tr></thead>
+      <tbody><tr><td data-demo-hour>10:00</td><td>Алексей<br><span data-demo-service>Кузовной ремонт</span></td><td><span class="slot-status booked">Записан</span></td></tr>
+      <tr hidden data-demo-free><td data-demo-free-hour></td><td>Можно выбрать при записи</td><td><span class="slot-status free">Свободно</span></td></tr></tbody>
+    </table></div>
+  </div>
+  <p class="showcase-note">На экране пример с тестовыми данными. Уведомления приходят тем, кого вы подключите и кто разрешит сообщения от вашего сообщества VK.</p>
+</section>
+<section class="section studio-order frame" id="order-site" aria-labelledby="order-title" hidden>
+  <div class="order-heading">
+    <p class="eyebrow">Сайт под вашу мастерскую</p>
+    <h2 id="order-title">Пусть клиенты записываются, пока вы в цехе</h2>
+    <p>Покажем ваши работы, услуги и цены. Посетитель сам выберет свободное время осмотра, а владелец и подключённые сотрудники получат запись в VK.</p>
+  </div>
+  <div class="order-layout">
+    <div class="order-package">
+      <p class="eyebrow">Наша цена за сайт для одной мастерской</p>
+      <p class="order-price">15 000 ₽</p>
+      <ul><li>Сайт с вашим оформлением, фотографиями работ, услугами и ценами.</li><li>Карта проезда, маршрут и часы приёма.</li><li>Онлайн-запись на осмотр и общее расписание команды.</li><li>Настройка уведомлений ВКонтакте для владельца и подключённых сотрудников.</li></ul>
+      <p class="order-terms">Домен, размещение и дополнительные функции согласуем отдельно.</p>
+    </div>
+    <div class="order-reply">
+      <p class="eyebrow">Обсудим вашу мастерскую</p>
+      <h3>Ответьте на сообщение, в котором получили ссылку</h3>
+      <p>Расскажите человеку из нашей студии, каким вы хотите видеть сайт. Можем взять это демо за основу или предложить другой дизайн и структуру.</p>
+      <p>Покажем, как будут выглядеть ваши разделы, уточним нужные функции и внесём согласованные правки. Если захотите добавить что-то к пакету, заранее обсудим стоимость.</p>
+      <blockquote>«Хочу обсудить сайт для моей мастерской. У меня есть пожелания по оформлению и функциям».</blockquote>
+    </div>
+  </div>
+  <div class="competitor-panel">
+    <div class="competitor-heading"><div><p class="eyebrow">Сравнение с нашим пакетом за 15 000 ₽</p><h3>Цены конкурентов</h3></div><p>Опубликованные предложения для автосервисов, проверенные 10 декабря 2026 года. Состав пакетов отличается.</p></div>
+    <ul class="competitor-list">
+      <li><div><a href="https://7vetrov.com/site-avtoservisa" target="_blank" rel="noopener noreferrer">Семь Ветров ↗</a><p>Сайт автосервиса с записью, CRM и аналитикой</p></div><p class="competitor-price">от <s>75 000 ₽</s></p><p class="competitor-difference">Разница в цене<br><strong>от 60 000 ₽</strong></p></li>
+      <li><div><a href="https://eliseiaverin.ru/uslugi/sajt-dlya-avtoservisa" target="_blank" rel="noopener noreferrer">ELISEIAVERIN ↗</a><p>Сайт с онлайн-записью, напоминаниями и аналитикой</p></div><p class="competitor-price">от <s>70 000 ₽</s></p><p class="competitor-difference">Разница в цене<br><strong>от 55 000 ₽</strong></p></li>
+      <li><div><a href="https://dalerpro.com/sajt-dlya-avtoservisa/" target="_blank" rel="noopener noreferrer">Dalerpro ↗</a><p>Сайт с записью, калькулятором и Telegram-ботом</p></div><p class="competitor-price">от <s>60 000 ₽</s></p><p class="competitor-difference">Разница в цене<br><strong>от 45 000 ₽</strong></p></li>
+      <li><div><a href="https://nexdev.ru/dlya-avtoservisa" target="_blank" rel="noopener noreferrer">nexdev ↗</a><p>Сайт на 3–5 страниц с ботом записи и напоминаниями</p></div><p class="competitor-price"><s>40 000 ₽</s></p><p class="competitor-difference">Разница в цене<br><strong>на 25 000 ₽</strong></p></li>
+      <li><div><a href="https://vasilyev.design/ru/autoservice-web" target="_blank" rel="noopener noreferrer">Vasilyev Design ↗</a><p>Лендинг автосервиса с услугами и записью</p></div><p class="competitor-price">от <s>40 000 ₽</s></p><p class="competitor-difference">Разница в цене<br><strong>от 25 000 ₽</strong></p></li>
+    </ul>
+  </div>
+  <p class="offer-last">Хотите такой сайт под свой бизнес? Ответьте в переписке, где получили ссылку, и расскажите, что хотите изменить.</p>
+
+</section>
+</main><footer class="frame"><span id="footer-brand">КОНТУР</span><a href="#order-site">О проекте</a></footer>
+</body></html>
